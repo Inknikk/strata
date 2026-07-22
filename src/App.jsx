@@ -7,8 +7,6 @@ import Home from './pages/Home/Home';
 import Quiz from './pages/Quiz/Quiz';
 import Results from './pages/Results/Results';
 import Profile from './pages/Profile/Profile';
-import Ccp400 from './pages/Ccp400/Ccp400';
-import Github from './pages/Github/Github';
 
 function Protected({ children }) {
   const { user, loading } = useAuth();

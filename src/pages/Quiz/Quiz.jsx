@@ -80,7 +80,7 @@ export default function Quiz() {
       try {
         const q = rapidQs.map(q => {
           const opts = shuffle(q.options);
-          if (q.correctAnswers.length > 1 && opts.length === 4 && !opts.includes(NONE_OPTION)) {
+          if (q.correctAnswers.length > 1 && opts.length <= 4 && !opts.includes(NONE_OPTION)) {
             opts.push(NONE_OPTION);
           }
           return { ...q, options: opts };
@@ -125,7 +125,10 @@ export default function Quiz() {
     function onPop() { setShowExitModal(true); }
     window.addEventListener('popstate', onPop);
     window.history.pushState(null, '');
-    return () => window.removeEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.history.back();
+    };
   }, [submitted]);
 
   const handleSubmitRef = useRef(null);
@@ -139,10 +142,10 @@ export default function Quiz() {
 
   const q = questions[current];
   const isAnswered = questionStatus[current]?.answered;
-  const isMulti = q?.correctAnswers.length > 1;
-  const qLen = q?.question.length + (q?.options.reduce((s, o) => s + o.length, 0) || 0);
-  const isCompact = qLen > 450;
-  const fontScale = Math.min(1.15, Math.max(0.85, 1.0 - (qLen - 250) * 0.0006));
+  const isMulti = q?.correctAnswers?.length > 1;
+  const qLen = (q?.question?.length || 0) + (q?.options?.reduce((s, o) => s + o.length, 0) || 0);
+  const isCompact = qLen > 600;
+  const fontScale = Math.min(1.1, Math.max(0.88, 1.0 - (qLen - 400) * 0.0004));
 
   useEffect(() => {
     setFocusedOption(0);
@@ -292,7 +295,7 @@ export default function Quiz() {
         localStorage.setItem('strata_completed_rapid', JSON.stringify(stored));
       } catch { /* silent */ }
     }
-    navigate('/results', { state: { correct, total: questions.length, answers, bankTitle: bank?.title || (id === 'blunder' ? 'Blunder Quiz' : 'Rapid Quiz') } });
+    navigate('/results', { state: { correct, total: questions.length, answers, bankTitle: bank?.title || (id === 'blunder' ? 'Blunder Quiz' : id === 'review' ? 'Review Quiz' : 'Rapid Quiz') } });
   }
 
   if (loading) return <div className="quiz-loading"><div className="spinner"/></div>;

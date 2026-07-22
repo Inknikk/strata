@@ -8,7 +8,7 @@ import {
   sendPasswordResetEmail,
 } from 'firebase/auth';
 import {
-  doc, setDoc, getDoc, updateDoc, increment, serverTimestamp, collection, getDocs, writeBatch
+  doc, setDoc, getDoc, updateDoc, increment, serverTimestamp, collection, getDocs, writeBatch, query, where
 } from 'firebase/firestore';
 
 export async function registerUser(email, password, displayName) {
@@ -21,7 +21,9 @@ export async function registerUser(email, password, displayName) {
     totalQuizzes: 0,
     totalCorrect: 0,
     totalQuestions: 0,
-    theme: 'midnight',
+    theme: 'aurora',
+    corners: 'rounded',
+    longestStreak: 0,
     lastActive: serverTimestamp(),
   });
   return cred.user;
@@ -44,7 +46,9 @@ export async function loginWithGoogle() {
       totalQuizzes: 0,
       totalCorrect: 0,
       totalQuestions: 0,
-      theme: 'midnight',
+      theme: 'aurora',
+      corners: 'rounded',
+      longestStreak: 0,
       lastActive: serverTimestamp(),
     });
   }
@@ -102,10 +106,9 @@ export async function resetUserProgress(uid) {
     totalQuestions: 0,
     longestStreak: 0,
   });
-  const resultsSnap = await getDocs(collection(db, 'results'));
-  resultsSnap.docs.forEach(d => {
-    if (d.data().uid === uid) batch.delete(d.ref);
-  });
+  const resultsQuery = query(collection(db, 'results'), where('uid', '==', uid));
+  const resultsSnap = await getDocs(resultsQuery);
+  resultsSnap.docs.forEach(d => batch.delete(d.ref));
   await batch.commit();
 }
 

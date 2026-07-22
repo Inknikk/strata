@@ -19,13 +19,6 @@
 }
 .profile-topbar h2 { font-size:1.05rem; font-weight:700; color:var(--text); margin:0; }
 
-.icon-btn {
-  width:38px; height:38px; border-radius:50%; border:1px solid var(--border-light);
-  background:var(--surface2); color:var(--icon-muted);
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer; transition:all 0.2s;
-}
-.icon-btn:hover { background:var(--accent); color:var(--text-on-accent); border-color:transparent; }
 
 .profile-hero {
   border-radius:var(--radius-lg);

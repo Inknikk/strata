@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import { getQuizBanks, getUserAccuracy, getUserLongestStreak, getUserResults, getUserBlunders, saveBlunders } from '../../firebase/firestore';
 import { logoutUser } from '../../firebase/auth';
-import { Play, LogOut, User, Zap, Target, RefreshCw, ArrowRight, Flame, Layers, Eye, EyeOff, AlertTriangle, BookOpen } from 'lucide-react';
+import { Play, LogOut, User, Zap, Target, RefreshCw, ArrowRight, Flame, Layers, Eye, EyeOff, AlertTriangle } from 'lucide-react';
 import RecapCard from './RecapCard';
 import './Home.css';
 
@@ -150,9 +150,9 @@ export default function Home() {
 
   useEffect(() => {
     if (user && reviewCards.length > 0 && blunders.length === 0) {
-      saveBlunders(user.uid, reviewCards).then(() => setBlunders(reviewCards));
+      saveBlunders(user.uid, reviewCards).then(() => setBlunders([...reviewCards]));
     }
-  }, [user, reviewCards.length, blunders.length]);
+  }, [user, reviewCards, blunders.length]);
 
   function handleDismiss(idx) {
     setDismissed(prev => new Set([...prev, idx]));

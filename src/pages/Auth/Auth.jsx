@@ -69,7 +69,7 @@ export default function Auth() {
         <p className="auth-tagline">AWS SAA-C03 & Tech Certification Prep Platform.</p>
 
         <button className="btn-primary" style={{ marginBottom: '1.25rem' }} onClick={() => navigate('/')}>
-          Skip Login & Test Directly <ArrowRight size={16}/>
+          Skip Login & Test Directly <ArrowRight size={16} />
         </button>
 
         <div className="auth-tabs">
@@ -88,18 +88,18 @@ export default function Auth() {
             onChange={e => setPassword(e.target.value)} required />
           {mode === 'login' && (
             <button type="button" className="auth-forgot" onClick={handleResetPassword} disabled={resetting}>
-              <Mail size={14}/> {resetting ? 'Sending…' : 'Forgot password?'}
+              <Mail size={14} /> {resetting ? 'Sending…' : 'Forgot password?'}
             </button>
           )}
           <button className="btn-primary" type="submit" disabled={loading}>
-            {loading ? 'Please wait…' : mode === 'login' ? <><LogIn size={16}/> Sign In</> : <><UserPlus size={16}/> Create Account</>}
+            {loading ? 'Please wait…' : mode === 'login' ? <><LogIn size={16} /> Sign In</> : <><UserPlus size={16} /> Create Account</>}
           </button>
         </form>
 
         <div className="auth-divider"><span>or</span></div>
 
         <button className="btn-google" onClick={handleGoogle} disabled={loading}>
-          <Globe size={18}/> Continue with Google
+          <Globe size={18} /> Continue with Google
         </button>
       </div>
     </div>

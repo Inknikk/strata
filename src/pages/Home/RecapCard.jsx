@@ -98,7 +98,7 @@ export default function RecapCard({ answer, onDismiss, hintsOn }) {
               else if (hintsOn && isCorrectOpt) optClass += ' correct-hint';
             }
             if (isCorrectOpt && tapResult === 'correct') optClass += ' correct';
-            if (tapResult === 'wrong' && opt === tapResult) optClass += ' incorrect';
+            if (tapResult === 'wrong' && wasSelected) optClass += ' incorrect';
             return (
               <button key={i} className={optClass}
                 onClick={() => handleOptionClick(opt)}
@@ -107,7 +107,7 @@ export default function RecapCard({ answer, onDismiss, hintsOn }) {
                 <span className="opt-letter">{letter}</span>
                 <span className="opt-text">{opt}</span>
                 {tapResult === 'correct' && isCorrectOpt && <CheckCircle size={18} className="opt-ic-correct"/>}
-                {tapResult === 'wrong' && opt === tapResult && <span className="opt-x">✕</span>}
+                {tapResult === 'wrong' && wasSelected && <span className="opt-x">✕</span>}
               </button>
             );
           })}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle, XCircle, Home, RotateCcw, BookOpen } from 'lucide-react';
 import './Results.css';
@@ -6,7 +7,11 @@ export default function Results() {
   const { state } = useLocation();
   const navigate = useNavigate();
 
-  if (!state) { navigate('/'); return null; }
+  useEffect(() => {
+    if (!state) navigate('/');
+  }, [state, navigate]);
+
+  if (!state) return null;
 
   const { correct, total, answers: rawAnswers, bankTitle } = state;
   const answers = [...rawAnswers].sort((a, b) => (a.isCorrect === b.isCorrect ? 0 : a.isCorrect ? 1 : -1));
